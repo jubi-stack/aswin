@@ -1,0 +1,138 @@
+/* =========================================================
+   SHARED / BASE
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#fff;color:#111;overflow-x:hidden}
+img{display:block;max-width:100%}
+.pixel{font-family:'Silkscreen',monospace}
+
+/* image slots */
+.slot{width:100%;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot-empty{width:100%;height:100%;min-height:180px;background:#f2f2f2;border:2px dashed #bbb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#777;font-size:14px;text-align:center;padding:12px}
+.slot-empty small{font-size:11px;opacity:.7}
+.sq{aspect-ratio:1/1}.portrait{aspect-ratio:4/5}.poster{aspect-ratio:4/5}.wide{aspect-ratio:16/9}
+
+/* moving strips (ABOUT, BRANDING, POSTERS, Real Estate, SPORTS) */
+.strip{overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Anton',sans-serif;font-size:clamp(20px,2.4vw,32px);letter-spacing:1px}
+.strip-dark{background:#1b1b1b;color:#fff}
+.strip-light{background:#fff;color:#111;border-top:1px solid #111;border-bottom:1px solid #111}
+.strip-serif{font-family:'Archivo Black',sans-serif;font-size:clamp(18px,2vw,28px)}
+.strip-track{display:inline-flex;gap:5vw;animation:marqL 30s linear infinite}
+.strip-track.right{animation-name:marqR}
+.strip-track span{flex:none}
+@keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* red banners (BRAND IDENTITY, POSTERS) */
+.banner{background:radial-gradient(circle at 30% 40%,#a1000b 0%,#3a0004 55%,#000 100%);padding:14vh 8vw}
+.banner-inner{position:relative;max-width:900px;margin:0 auto;padding:8vh 6vw}
+.banner h2{color:#fff;font-size:clamp(34px,7vw,100px);line-height:1.1;letter-spacing:4px;text-shadow:0 0 30px rgba(255,255,255,.35)}
+.corner{position:absolute;width:48px;height:48px;border:3px solid #fff}
+.tl{top:0;left:0;border-right:0;border-bottom:0}.tr{top:0;right:0;border-left:0;border-bottom:0}
+.bl{bottom:0;left:0;border-right:0;border-top:0}.br{bottom:0;right:0;border-left:0;border-top:0}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:4vw;max-width:1000px;margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6vh}
+
+/* =========================================================
+   PAGE 1 — HERO  (fits exactly one screen)
+   Change the 4 values below to move the name / arrow.
+   ========================================================= */
+.hero{
+  --name-left:42%;                         /* name: bigger = right, smaller = left */
+  --name-top:clamp(44px,7vh,62px);         /* name: bigger = down */
+  --arrow-left:36%;                        /* arrow: bigger = right */
+  --arrow-top:clamp(92px,12.5vh,118px);    /* arrow: bigger = down */
+  display:flex;align-items:center;gap:4vw;padding:4vh 6vw;height:100vh;min-height:600px;overflow:hidden;
+}
+.hero-photo{flex:none;height:100%;position:relative;padding-top:clamp(100px,13vh,130px);display:flex;align-items:flex-end}
+.hero-photo img{height:100%;width:auto;max-width:42vw;object-fit:contain;object-position:bottom;mix-blend-mode:multiply}
+.hero-name{position:absolute;top:var(--name-top);left:var(--name-left);transform:translateX(-50%);font-family:'Caveat Brush',cursive;font-weight:400;text-transform:none;font-size:clamp(24px,2.5vw,40px);letter-spacing:1px;white-space:nowrap;line-height:1}
+.hero-arrow{position:absolute;top:var(--arrow-top);left:var(--arrow-left);width:clamp(30px,3vw,46px);height:auto}
+.hero-title{flex:1;min-width:0;position:relative}
+.hero-sub{font-family:'Special Elite',monospace;font-size:clamp(12px,1.5vw,22px);letter-spacing:2px}
+.hero-word{display:inline-block}
+.hero-title h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(48px,9vw,170px);line-height:1.1;text-transform:uppercase;white-space:nowrap}
+.hero-year{display:block;text-align:right;font-family:'Special Elite',monospace;font-size:clamp(14px,1.4vw,20px);color:#555;margin-top:4px}
+
+/* =========================================================
+   PAGE 2 — ABOUT
+   ========================================================= */
+.about{padding:6vh 6vw}
+.hello{font-family:'Archivo Black',sans-serif;font-size:clamp(70px,13vw,200px);line-height:.9;letter-spacing:-2px;margin-bottom:5vh}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw}
+.about-text p{font-size:clamp(14px,1.3vw,18px);line-height:1.7;margin-bottom:1.2em}
+.mini{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,2vw,28px);margin:0 0 14px}
+.skills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.skill{width:64px;height:64px;border-radius:12px;border:2px solid;display:flex;align-items:center;justify-content:center;font:800 26px 'Montserrat',sans-serif}
+.exp{list-style:none;display:flex;flex-direction:column;gap:14px}
+.exp li{display:flex;flex-direction:column;font-size:clamp(14px,1.2vw,17px);line-height:1.5}
+.exp b{font-weight:800}
+
+/* =========================================================
+   PAGE 3 — BLACK BAND (moves right)
+   ========================================================= */
+.band{background:#1b1b1b;overflow:hidden;white-space:nowrap;padding:3vh 0}
+.band-track{display:inline-flex;gap:4vw;font-family:'Anton',sans-serif;font-size:clamp(54px,9vw,140px);color:#fff;animation:marqR 40s linear infinite;width:max-content}
+.band-track span{flex:none}
+
+/* =========================================================
+   PAGE 4 — BRAND IDENTITY
+   ========================================================= */
+.brand{padding:6vh 4vw}
+.brand-logo{max-width:700px;margin:0 auto 6vh}
+.brand-logo.slot{aspect-ratio:3/1}
+.brand-logo img{object-fit:contain}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:6vh;flex-wrap:wrap}
+.palette{display:flex;border-radius:14px;overflow:hidden}
+.palette div{padding:22px 18px;display:flex;flex-direction:column;font-size:13px;min-width:130px}
+.palette small{opacity:.9}
+.font-card{width:170px;height:170px;border-radius:24px;background:#EE4423;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.font-card span{font-weight:800;font-size:15px}
+.font-card b{font:800 90px/1 'Montserrat',sans-serif}
+
+/* =========================================================
+   PAGE 5 — POSTERS (5 sliding posters move left)
+   ========================================================= */
+.slider{overflow:hidden;background:#ee1c25;padding:3vh 0}
+.slider-track{display:flex;gap:14px;width:max-content;animation:marqL 35s linear infinite}
+.slide{flex:none;width:clamp(180px,24vw,340px);aspect-ratio:4/5}
+
+/* =========================================================
+   PAGE 6 — REAL ESTATE
+   ========================================================= */
+.estate{padding:6vh 4vw;display:flex;flex-direction:column;gap:6vh}
+.grid2.big,.grid2.mid{gap:20px;max-width:1100px;width:100%}
+.billboard{max-width:900px;margin:0 auto;width:100%}
+.marker{font-family:'Permanent Marker',cursive;font-weight:400;font-size:28px;margin-bottom:12px}
+
+/* =========================================================
+   PAGE 7 — AI PROCESS
+   ========================================================= */
+.ai{padding:8vh 4vw;background:linear-gradient(135deg,#f4f1ff,#fff3f8)}
+.ai-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:20px;align-items:end;max-width:1300px;margin:0 auto}
+figure figcaption{font:700 14px 'Montserrat',sans-serif;text-align:center;margin-bottom:10px}
+.prompt{max-width:1300px;margin:5vh auto 0;font-size:clamp(13px,1.15vw,16px);line-height:1.6;background:#fff;padding:24px;border-radius:6px}
+
+/* =========================================================
+   PAGE 8 — SPORTS
+   ========================================================= */
+.sports{padding-bottom:6vh}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media(max-width:800px){
+  .hero{flex-direction:column;height:auto;min-height:100vh;padding:4vh 6vw;overflow:visible}
+  .hero-photo{height:auto;width:80%}
+  .hero-photo img{height:auto;width:100%;max-width:100%}
+  .hero-title h1{font-size:clamp(40px,13vw,90px)}
+  .about-grid{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .ai-top{grid-template-columns:1fr}
+  .grid2{gap:12px}
+}
